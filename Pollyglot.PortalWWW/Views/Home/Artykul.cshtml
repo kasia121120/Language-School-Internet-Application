@@ -1,0 +1,23 @@
+@model NewsArticle
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="section">
+    <div class="shell article">
+        <div class="article__meta">@Model.Category · @Model.Date</div>
+        <h1 class="article__title">@Model.Title</h1>
+        <p class="article__lead">@Model.Summary</p>
+        <div class="article__content">
+            @foreach (var paragraph in Model.Paragraphs)
+            {
+                <p>@paragraph</p>
+            }
+        </div>
+        <div class="article__actions">
+            <a class="btn btn--ghost" asp-controller="Home" asp-action="Aktualnosci">Wróć do aktualności</a>
+            <a class="btn btn--primary" asp-controller="Oferta" asp-action="Kursy">Zobacz kursy</a>
+        </div>
+    </div>
+</section>

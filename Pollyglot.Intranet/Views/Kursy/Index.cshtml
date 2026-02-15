@@ -1,0 +1,45 @@
+@model IEnumerable<Pollyglot.Data.Data.Organizacja.Kurs>
+
+@{
+    ViewData["Title"] = "Kursy";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Kursy</h1>
+        <p class="page-subtitle">Oferta kursów i podstawowe parametry.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Dodaj kurs</a>
+</div>
+
+<div class="table-toolbar">
+    <input class="form-control" data-table-search data-target="#kursy-table" placeholder="Szukaj po nazwie kursu, języku, poziomie..." />
+</div>
+
+<div class="card table-responsive">
+    <table class="table table-striped table-hover" id="kursy-table">
+        <thead>
+            <tr>
+                <th>Język</th>
+                <th>Rodzaj</th>
+                <th>Nazwa</th>
+                <th>Poziom</th>
+                <th>Cena miesięczna</th>
+                <th>Tryb</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="row-link" tabindex="0" data-row-link="@Url.Action("Details", new { id = item.KursId })">
+                <td>@(item.Jezyk?.Nazwa ?? "—")</td>
+                <td>@(item.RodzajKursu?.Nazwa ?? "—")</td>
+                <td>@item.NazwaKursu</td>
+                <td>@item.Poziom</td>
+                <td>@(item.CenaMiesieczna?.ToString("0.00") ?? "—")</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Tryb) ? "—" : item.Tryb)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

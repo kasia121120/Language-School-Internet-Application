@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Pollyglot.Data.Data.Slowniki.RodzajKursu>
+
+@{
+    ViewData["Title"] = "Rodzaje kursu";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Rodzaje kursu</h1>
+        <p class="page-subtitle">Słownik rodzajów kursów i ich opisów.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Dodaj rodzaj</a>
+</div>
+
+<div class="table-toolbar">
+    <input class="form-control" data-table-search data-target="#rodzaje-table" placeholder="Szukaj po nazwie, opisie..." />
+</div>
+
+<div class="card table-responsive">
+    <table class="table table-striped table-hover" id="rodzaje-table">
+        <thead>
+            <tr>
+                <th>Nazwa</th>
+                <th>Opis</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="row-link" tabindex="0" data-row-link="@Url.Action("Details", new { id = item.RodzajKursuId })">
+                <td>@item.Nazwa</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Opis) ? "-" : item.Opis)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+

@@ -1,0 +1,42 @@
+@model Pollyglot.Data.Data.Organizacja.Kurs
+
+@{
+    ViewData["Title"] = "Usuń kurs";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Usuń kurs</h1>
+        <p class="page-subtitle">Czy na pewno chcesz usunąć ten rekord?</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Nazwa kursu</th>
+                <td>@Model.NazwaKursu</td>
+            </tr>
+            <tr>
+                <th>Język</th>
+                <td>@(Model.Jezyk?.Nazwa ?? "—")</td>
+            </tr>
+            <tr>
+                <th>Rodzaj kursu</th>
+                <td>@(Model.RodzajKursu?.Nazwa ?? "—")</td>
+            </tr>
+            <tr>
+                <th>Poziom</th>
+                <td>@Model.Poziom</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form asp-action="Delete" class="form-actions">
+        <input type="hidden" asp-for="KursId" />
+        <button type="submit" class="btn btn-danger">Usuń</button>
+        <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+    </form>
+</div>

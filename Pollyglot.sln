@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pollyglot.PortalWWW", "Pollyglot.PortalWWW\Pollyglot.PortalWWW.csproj", "{9919012A-2FAD-4DD7-B051-572E89857BB2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pollyglot.Intranet", "Pollyglot.Intranet\Pollyglot.Intranet.csproj", "{35E55049-226A-4DC7-B31D-B22A5E504F24}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pollyglot.Data", "Pollyglot.Data\Pollyglot.Data.csproj", "{F3AFDC02-8491-4AC8-8EC9-86DB0ADF9C03}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9919012A-2FAD-4DD7-B051-572E89857BB2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9919012A-2FAD-4DD7-B051-572E89857BB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9919012A-2FAD-4DD7-B051-572E89857BB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9919012A-2FAD-4DD7-B051-572E89857BB2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{35E55049-226A-4DC7-B31D-B22A5E504F24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35E55049-226A-4DC7-B31D-B22A5E504F24}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35E55049-226A-4DC7-B31D-B22A5E504F24}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{35E55049-226A-4DC7-B31D-B22A5E504F24}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F3AFDC02-8491-4AC8-8EC9-86DB0ADF9C03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3AFDC02-8491-4AC8-8EC9-86DB0ADF9C03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3AFDC02-8491-4AC8-8EC9-86DB0ADF9C03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3AFDC02-8491-4AC8-8EC9-86DB0ADF9C03}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {47764CFD-4C2D-4F24-B385-5E2933E427CA}
+	EndGlobalSection
+EndGlobal

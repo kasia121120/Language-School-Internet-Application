@@ -1,0 +1,87 @@
+@model Pollyglot.Data.Data.Zajecia.Zajecie
+
+@{
+    ViewData["Title"] = "Edycja zajęć";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edycja zajęć</h1>
+        <p class="page-subtitle">Zaktualizuj dane spotkania.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="ZajeciaId" />
+        <div class="form-group">
+            <label asp-for="GrupaId" class="control-label"></label>
+            <select asp-for="GrupaId" class="form-control" asp-items="ViewBag.GrupaId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="LektorId" class="control-label"></label>
+            <select asp-for="LektorId" class="form-control" asp-items="ViewBag.LektorId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="SalaId" class="control-label"></label>
+            <select asp-for="SalaId" class="form-control" asp-items="ViewBag.SalaId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="UczenId" class="control-label"></label>
+            <select asp-for="UczenId" class="form-control" asp-items="ViewBag.UczenId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="Data" class="control-label"></label>
+            <input asp-for="Data" type="date" class="form-control" />
+            <span asp-validation-for="Data" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="GodzinaStart" class="control-label"></label>
+            <select asp-for="GodzinaStart" class="form-control" data-time-start data-time-group="zajecia" data-initial="@(Model?.GodzinaStart?.ToString("HH:mm") ?? "")"></select>
+            <span asp-validation-for="GodzinaStart" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="GodzinaKoniec" class="control-label"></label>
+            <select asp-for="GodzinaKoniec" class="form-control" data-time-end data-time-group="zajecia" data-initial="@(Model?.GodzinaKoniec?.ToString("HH:mm") ?? "")"></select>
+            <span asp-validation-for="GodzinaKoniec" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Temat" class="control-label"></label>
+            <input asp-for="Temat" class="form-control" />
+            <span asp-validation-for="Temat" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Uwagi" class="control-label"></label>
+            <input asp-for="Uwagi" class="form-control" />
+            <span asp-validation-for="Uwagi" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Tryb" class="control-label"></label>
+            <input asp-for="Tryb" class="form-control" />
+            <span asp-validation-for="Tryb" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="DzienTygodnia" class="control-label"></label>
+            <select asp-for="DzienTygodnia" class="form-control">
+                <option value="">Wybierz dzień</option>
+                <option value="Poniedziałek">Poniedziałek</option>
+                <option value="Wtorek">Wtorek</option>
+                <option value="Środa">Środa</option>
+                <option value="Czwartek">Czwartek</option>
+                <option value="Piątek">Piątek</option>
+            </select>
+            <span asp-validation-for="DzienTygodnia" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="RodzajZajec" class="control-label"></label>
+            <input asp-for="RodzajZajec" class="form-control" />
+            <span asp-validation-for="RodzajZajec" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>

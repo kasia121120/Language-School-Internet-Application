@@ -1,0 +1,97 @@
+﻿<nav class="side">
+    <div class="side__brand">
+        <div class="side__logo">P</div>
+        <div class="side__title">
+            <div class="side__app">Pollyglot Admin</div>
+        </div>
+    </div>
+
+    <div class="side__search">
+        <span class="side__searchIcon">S</span>
+        <input class="side__searchInput" type="text" placeholder="Szukaj..." />
+    </div>
+
+    <div class="side__sectionLabel">Główne</div>
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "is-active" : "")"
+       asp-controller="Dashboard" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-speedometer2"></i></span>
+        <span class="side__text">Dashboard</span>
+    </a>
+
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Uczniowie" ? "is-active" : "")"
+       asp-controller="Uczniowie" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-people"></i></span>
+        <span class="side__text">Uczniowie</span>
+    </a>
+
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "UczenKursy" ? "is-active" : "")"
+       asp-controller="UczenKursy" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-person-lines-fill"></i></span>
+        <span class="side__text">Uczniowie - zajęcia indywidualne</span>
+    </a>
+
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Grupy" ? "is-active" : "")"
+       asp-controller="Grupy" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-collection-fill"></i></span>
+        <span class="side__text">Grupy</span>
+    </a>
+
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Zajecia" ? "is-active" : "")"
+       asp-controller="Zajecia" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-calendar-week"></i></span>
+        <span class="side__text">Zajęcia</span>
+    </a>
+
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Obecnosci" ? "is-active" : "")"
+       asp-controller="Obecnosci" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-clipboard-check"></i></span>
+        <span class="side__text">Obecności</span>
+    </a>
+
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Oceny" ? "is-active" : "")"
+       asp-controller="Oceny" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-star"></i></span>
+        <span class="side__text">Oceny</span>
+    </a>
+
+    <a class="side__item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Platnosci" ? "is-active" : "")"
+       asp-controller="Platnosci" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="side__text">Finanse</span>
+    </a>
+
+    <div class="side__sectionLabel">Słowniki</div>
+    <a class="side__item" asp-controller="Jezyki" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-translate"></i></span>
+        <span class="side__text">Języki</span>
+    </a>
+    <a class="side__item" asp-controller="RodzajeKursu" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-diagram-3"></i></span>
+        <span class="side__text">Rodzaje kursu</span>
+    </a>
+    <a class="side__item" asp-controller="Podreczniki" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-journal-text"></i></span>
+        <span class="side__text">Podręczniki</span>
+    </a>
+    <a class="side__item" asp-controller="Sale" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-door-closed"></i></span>
+        <span class="side__text">Sale</span>
+    </a>
+
+    <div class="side__sectionLabel">Organizacja</div>
+    <a class="side__item" asp-controller="Kursy" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-book"></i></span>
+        <span class="side__text">Kursy</span>
+    </a>
+    <a class="side__item" asp-controller="Lektorzy" asp-action="Index">
+        <span class="side__icon"><i class="bi bi-person-badge"></i></span>
+        <span class="side__text">Lektorzy</span>
+    </a>
+
+    <div class="side__spacer"></div>
+
+    <a class="side__item side__item--bottom js-logout" href="http://localhost:5203/">
+        <span class="side__icon"><i class="bi bi-box-arrow-right"></i></span>
+        <span class="side__text">Wyloguj</span>
+    </a>
+</nav>

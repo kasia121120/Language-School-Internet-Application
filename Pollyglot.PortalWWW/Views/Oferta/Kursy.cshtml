@@ -1,0 +1,90 @@
+@model OfertaKursowPageVm
+
+@{
+    ViewData["Title"] = "Oferta kursów";
+}
+
+<section class="section section--alt">
+    <div class="shell">
+        <div class="section__head reveal" style="--delay: 0.05s;">
+            <div class="section__title">Oferta kursów</div>
+            <p>Wybierz język, poziom i tryb, a potem dodaj kurs do koszyka.</p>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert--success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert--error">@TempData["Error"]</div>
+        }
+
+        <form class="filters" method="get" asp-action="Kursy">
+            <div class="filters__row">
+                <div class="filters__field">
+                    <label>Język</label>
+                    <select name="JezykId">
+                        <option value="">Wszystkie</option>
+                        @foreach (var item in Model.Jezyki)
+                        {
+                            <option value="@item.Value" selected="@(item.Selected ? "selected" : null)">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="filters__field">
+                    <label>Rodzaj kursu</label>
+                    <select name="RodzajKursuId">
+                        <option value="">Wszystkie</option>
+                        @foreach (var item in Model.Rodzaje)
+                        {
+                            <option value="@item.Value" selected="@(item.Selected ? "selected" : null)">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="filters__field">
+                    <label>Poziom</label>
+                    <input name="Poziom" value="@Model.Filter.Poziom" placeholder="np. A1, B2" />
+                </div>
+                <div class="filters__field">
+                    <label>Tryb</label>
+                    <input name="Tryb" value="@Model.Filter.Tryb" placeholder="online / stacjonarny" />
+                </div>
+            </div>
+            <div class="filters__row">
+                <div class="filters__field filters__search">
+                    <label>Wyszukaj</label>
+                    <input name="Search" value="@Model.Filter.Search" placeholder="Nazwa kursu" />
+                </div>
+                <div class="filters__actions">
+                    <button class="btn btn--primary" type="submit">Filtruj</button>
+                    <a class="btn btn--ghost" asp-action="Kursy">Wyczyść</a>
+                </div>
+            </div>
+        </form>
+
+        @if (!Model.Kursy.Any())
+        {
+            <div class="empty-state">Brak kursów dla wybranych filtrów.</div>
+        }
+        else
+        {
+            <div class="cards">
+                @foreach (var kurs in Model.Kursy)
+                {
+                    <article class="card reveal" style="--delay: 0.1s;">
+                        <div class="card__body">
+                            <h3>@kurs.NazwaKursu</h3>
+                            <div class="card__meta">@kurs.JezykNazwa · @kurs.RodzajKursuNazwa</div>
+                            <div class="card__meta">Tryb: @kurs.Tryb · 8 lekcji w miesiącu</div>
+                            <div class="card__price">@kurs.CenaMiesieczna.ToString("0.00") zł / miesiąc</div>
+                            <a class="btn btn--solid" asp-controller="Koszyk" asp-action="Dodaj" asp-route-id="@kurs.KursId">
+                                Dodaj do koszyka
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>

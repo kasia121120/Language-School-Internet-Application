@@ -1,0 +1,49 @@
+@model Pollyglot.Data.Data.Slowniki.Sala
+
+@{
+    ViewData["Title"] = "Edycja sali";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edycja sali</h1>
+        <p class="page-subtitle">Zaktualizuj dane sali.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="SalaId" />
+        <div class="form-group">
+            <label asp-for="Nazwa" class="control-label"></label>
+            <input asp-for="Nazwa" class="form-control" />
+            <span asp-validation-for="Nazwa" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Pojemnosc" class="control-label"></label>
+            <input asp-for="Pojemnosc" class="form-control" />
+            <span asp-validation-for="Pojemnosc" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Lokalizacja" class="control-label"></label>
+            <input asp-for="Lokalizacja" class="form-control" />
+            <span asp-validation-for="Lokalizacja" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Wyposazenie" class="control-label"></label>
+            <input asp-for="Wyposazenie" class="form-control" />
+            <span asp-validation-for="Wyposazenie" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Typ" class="control-label"></label>
+            <input asp-for="Typ" class="form-control" />
+            <span asp-validation-for="Typ" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>

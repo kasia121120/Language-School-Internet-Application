@@ -1,0 +1,97 @@
+@model Pollyglot.Data.Data.Organizacja.Grupa
+
+@{
+    ViewData["Title"] = "Szczegóły grupy";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły grupy</h1>
+        <p class="page-subtitle">Informacje o grupie zajęciowej.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.GrupaId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.GrupaId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Kurs</th>
+                <td>@(Model.Kurs?.NazwaKursu ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Lektor</th>
+                <td>@(Model.Lektor == null ? "-" : $"{Model.Lektor.Imie} {Model.Lektor.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Podręcznik</th>
+                <td>@(Model.Podrecznik?.Tytul ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Sala</th>
+                <td>@(Model.Sala?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Nazwa</th>
+                <td>@Model.Nazwa</td>
+            </tr>
+            <tr>
+                <th>Dzień tygodnia</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.DzienTygodnia) ? "-" : Model.DzienTygodnia)</td>
+            </tr>
+            <tr>
+                <th>Godzina start</th>
+                <td>@(Model.GodzinaStart?.ToString("HH:mm") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Godzina koniec</th>
+                <td>@(Model.GodzinaKoniec?.ToString("HH:mm") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Tryb</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Tryb) ? "-" : Model.Tryb)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div class="page-header">
+        <div>
+            <h2 class="admin-section-title">Uczniowie w grupie</h2>
+        </div>
+        <a class="btn btn-outline" asp-action="DodajUcznia" asp-route-id="@Model?.GrupaId">Dodaj ucznia</a>
+    </div>
+
+    @if (Model.GrupaUczen != null && Model.GrupaUczen.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Uczeń</th>
+                        <th>Data dołączenia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var gu in Model.GrupaUczen.OrderByDescending(g => g.DataDolaczenia))
+                {
+                    var uczen = gu.Uczen;
+                    <tr class="row-link" tabindex="0" data-row-link="@Url.Action("Details", "Uczniowie", new { id = uczen?.UczenId })">
+                        <td>@(uczen == null ? "-" : $"{uczen.Imie} {uczen.Nazwisko}")</td>
+                        <td>@(gu.DataDolaczenia?.ToString("yyyy-MM-dd") ?? "-")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="muted">Brak uczniów przypisanych do grupy.</div>
+    }
+</div>

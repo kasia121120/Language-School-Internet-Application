@@ -1,0 +1,45 @@
+@model IEnumerable<Pollyglot.Data.Data.Osoby.Uczen>
+
+@{
+    ViewData["Title"] = "Uczniowie";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Uczniowie</h1>
+        <p class="page-subtitle">Lista zapisanych uczniów i ich status.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Dodaj ucznia</a>
+</div>
+
+<div class="table-toolbar">
+    <input class="form-control" data-table-search data-target="#uczniowie-table" placeholder="Szukaj po imieniu, nazwisku, emailu..." />
+</div>
+
+<div class="card table-responsive">
+    <table class="table table-striped table-hover" id="uczniowie-table">
+        <thead>
+            <tr>
+                <th>Imię</th>
+                <th>Nazwisko</th>
+                <th>PESEL</th>
+                <th>Email</th>
+                <th>Telefon</th>
+                <th>Data zapisu</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="row-link" tabindex="0" data-row-link="@Url.Action("Details", new { id = item.UczenId })">
+                <td>@item.Imie</td>
+                <td>@item.Nazwisko</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Pesel) ? "—" : item.Pesel)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Email) ? "—" : item.Email)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Telefon) ? "—" : item.Telefon)</td>
+                <td>@(item.DataZapisu?.ToString("yyyy-MM-dd") ?? "—")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

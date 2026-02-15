@@ -1,0 +1,54 @@
+﻿@model Pollyglot.Data.Data.Slowniki.Podrecznik
+
+@{
+    ViewData["Title"] = "Szczegóły podręcznika";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły podręcznika</h1>
+        <p class="page-subtitle">Informacje o wybranym podręczniku.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.PodrecznikId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.PodrecznikId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Tytuł</th>
+                <td>@Model!.Tytul</td>
+            </tr>
+            <tr>
+                <th>Autor</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Autor) ? "-" : Model.Autor)</td>
+            </tr>
+            <tr>
+                <th>Wydawnictwo</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Wydawnictwo) ? "-" : Model.Wydawnictwo)</td>
+            </tr>
+            <tr>
+                <th>Poziom</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Poziom) ? "-" : Model.Poziom)</td>
+            </tr>
+            <tr>
+                <th>Rok wydania</th>
+                <td>@(Model.RokWydania?.ToString() ?? "-")</td>
+            </tr>
+            <tr>
+                <th>język</th>
+                <td>@(Model.Jezyk?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Opis</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Opis) ? "-" : Model.Opis)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

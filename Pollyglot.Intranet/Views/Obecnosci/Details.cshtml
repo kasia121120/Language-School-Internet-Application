@@ -1,0 +1,42 @@
+﻿@model Pollyglot.Data.Data.Zajecia.Obecnosc
+
+@{
+    ViewData["Title"] = "Szczegóły obecności";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły obecności/h1>
+        <p class="page-subtitle">Informacje o obecności na zajęciach.</p>
+    </div>
+    <div class="actions">,
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.ObecnoscId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.ObecnoscId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Zajęcia</th>
+                <td>@(Model.Zajecia?.Data?.ToString("yyyy-MM-dd") ?? "-") @(".") @(string.IsNullOrWhiteSpace(Model.Zajecia?.Temat) ? "Bez tematu" : Model.Zajecia?.Temat)</td>
+            </tr>
+            <tr>
+                <th>Uczeń</th>
+                <td>@(Model.Uczen == null ? "-" : $"{Model.Uczen.Imie} {Model.Uczen.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Status) ? "-" : Model.Status)</td>
+            </tr>
+            <tr>
+                <th>Uwagi</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Uwagi) ? "-" : Model.Uwagi)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

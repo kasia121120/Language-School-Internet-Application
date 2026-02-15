@@ -1,0 +1,46 @@
+﻿@model Pollyglot.Data.Data.Slowniki.Sala
+
+@{
+    ViewData["Title"] = "Szczegóły sali";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły sali</h1>
+        <p class="page-subtitle">Informacje o wybranej sali.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.SalaId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.SalaId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Nazwa</th>
+                <td>@Model!.Nazwa</td>
+            </tr>
+            <tr>
+                <th>Pojemność</th>
+                <td>@(Model.Pojemnosc?.ToString() ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Lokalizacja</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Lokalizacja) ? "-" : Model.Lokalizacja)</td>
+            </tr>
+            <tr>
+                <th>Wyposażenie</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Wyposazenie) ? "-" : Model.Wyposazenie)</td>
+            </tr>
+            <tr>
+                <th>Typ</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Typ) ? "-" : Model.Typ)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

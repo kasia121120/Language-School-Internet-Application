@@ -1,0 +1,51 @@
+@model Pollyglot.Data.Data.Zajecia.Ocena
+
+@{
+    ViewData["Title"] = "Nowa ocena";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Nowa ocena</h1>
+        <p class="page-subtitle">Dodaj ocenę uczniowi.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="ZajeciaId" class="control-label"></label>
+            <select asp-for="ZajeciaId" class="form-control" asp-items="ViewBag.ZajeciaId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="UczenId" class="control-label"></label>
+            <select asp-for="UczenId" class="form-control" asp-items="ViewBag.UczenId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="Rodzaj" class="control-label"></label>
+            <input asp-for="Rodzaj" class="form-control" />
+            <span asp-validation-for="Rodzaj" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Wartosc" class="control-label"></label>
+            <input asp-for="Wartosc" class="form-control" />
+            <span asp-validation-for="Wartosc" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="TematOceny" class="control-label"></label>
+            <input asp-for="TematOceny" class="form-control" />
+            <span asp-validation-for="TematOceny" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="DataOceny" class="control-label"></label>
+            <input asp-for="DataOceny" type="date" class="form-control" />
+            <span asp-validation-for="DataOceny" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>

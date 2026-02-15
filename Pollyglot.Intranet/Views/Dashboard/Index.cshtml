@@ -1,0 +1,89 @@
+@model Pollyglot.Intranet.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Podsumowanie aktywności i najbliższe zajęcia.</p>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">Aktywni uczniowie</div>
+        <div class="stat-value">@Model.LiczbaAktywnychUczniow</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Lektorzy</div>
+        <div class="stat-value">@Model.LiczbaLektorow</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Grupy</div>
+        <div class="stat-value">@Model.LiczbaGrup</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Języki</div>
+        <div class="stat-value">@Model.LiczbaJezykow</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Zajęcia dzisiaj</div>
+        <div class="stat-value">@Model.LiczbaZajecDzisiaj</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Zajęcia w miesiącu</div>
+        <div class="stat-value">@Model.LiczbaZajecWTymMiesiacu</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Zaległe płatności</div>
+        <div class="stat-value">@Model.LiczbaZaleglychPlatnosci</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Wpłaty w miesiącu</div>
+        <div class="stat-value">@($"{Model.SumaPlatnosciWTymMiesiacu?.ToString("0.00") ?? "0.00"} zł")</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="admin-section-title">Najbliższe zajęcia</h2>
+    @if (!Model.NajblizszeZajecia.Any())
+    {
+        <div class="muted">Brak danych.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Godzina</th>
+                        <th>Temat</th>
+                        <th>Grupa</th>
+                        <th>Uczeń</th>
+                        <th>Lektor</th>
+                        <th>Sala</th>
+                        <th>Tryb</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.NajblizszeZajecia)
+                {
+                    <tr>
+                        <td>@(item.Data?.ToString("yyyy-MM-dd") ?? "-")</td>
+                        <td>@(item.GodzinaStart?.ToString("HH:mm") ?? "-")</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.Temat) ? "-" : item.Temat)</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.NazwaGrupy) ? "-" : item.NazwaGrupy)</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.Uczen) ? "-" : item.Uczen)</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.Lektor) ? "-" : item.Lektor)</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.Sala) ? "-" : item.Sala)</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.Tryb) ? "-" : item.Tryb)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

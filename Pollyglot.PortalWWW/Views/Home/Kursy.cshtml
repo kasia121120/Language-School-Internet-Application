@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Kursy";
+}
+
+<section class="section">
+    <div class="shell">
+        <div class="section__head reveal" style="--delay: 0.05s;">
+            <div class="section__title">Kursy i metodyka nauki</div>
+            <p>Poznaj naszą ofertę językową, style prowadzenia zajęć i profile lektorów.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card reveal" style="--delay: 0.1s;">
+                <h3>Języki</h3>
+                <p>Uczymy praktycznie: angielski, niemiecki, hiszpański, włoski, francuski i polski dla obcokrajowców.</p>
+                <p>Każdy kurs zawiera plan poziomów od A1 do C2 oraz ścieżki ukierunkowane na cele zawodowe i codzienną komunikację.</p>
+            </div>
+            <div class="info-card reveal" style="--delay: 0.16s;">
+                <h3>Rodzaje kursów</h3>
+                <p>Standardowe grupy, intensywne bloki, konwersacje tematyczne, kursy biznesowe oraz przygotowanie do egzaminów.</p>
+                <p>Dla osób wymagających większej elastyczności prowadzimy zajęcia indywidualne 60 i 90 minut.</p>
+            </div>
+            <div class="info-card reveal" style="--delay: 0.22s;">
+                <h3>Tryb i poziomy</h3>
+                <p>Możesz uczyć się stacjonarnie albo online. Poziomy dobieramy po krótkiej diagnozie, a plan tematyczny jest zawsze jasno opisany.</p>
+                <p>W praktyce oznacza to szybkie postępy i stały feedback od lektora.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--alt">
+    <div class="shell">
+        <div class="section__head reveal" style="--delay: 0.05s;">
+            <div class="section__title">Przykładowe ścieżki kursów</div>
+            <p>Każdy kurs to spójny plan z jasnymi celami i materiałami do samodzielnej nauki.</p>
+        </div>
+        <div class="cards cards--wide">
+            <article class="card reveal" style="--delay: 0.1s;">
+                <div class="card__media media--blue">
+                    <div class="level">A1 - B1</div>
+                </div>
+                <div class="card__body">
+                    <h3>Angielski Standard</h3>
+                    <p>Podstawy komunikacji, gramatyka w kontekście i konwersacje. Idealny start dla osób wracających do języka.</p>
+                    <div class="card__meta">Tryb: stacjonarny / online</div>
+                </div>
+            </article>
+            <article class="card reveal" style="--delay: 0.16s;">
+                <div class="card__media media--graphite">
+                    <div class="level">B1 - C1</div>
+                </div>
+                <div class="card__body">
+                    <h3>Niemiecki Biznes</h3>
+                    <p>Spotkania, prezentacje i język formalny. Zajęcia prowadzone w oparciu o realne case studies.</p>
+                    <div class="card__meta">Tryb: online, intensywny</div>
+                </div>
+            </article>
+            <article class="card reveal" style="--delay: 0.22s;">
+                <div class="card__media media--electric">
+                    <div class="level">A2 - B2</div>
+                </div>
+                <div class="card__body">
+                    <h3>Hiszpański Konwersacyjny</h3>
+                    <p>Świetny wybór dla osób, które chcą szybko zacząć mówić i przełamać barierę językową.</p>
+                    <div class="card__meta">Tryb: stacjonarny</div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="shell">
+        <div class="section__head reveal" style="--delay: 0.05s;">
+            <div class="section__title">Nasi lektorzy</div>
+            <p>Doświadczeni nauczyciele, trenerzy biznesowi i native speakerzy.</p>
+        </div>
+        <div class="mentor-grid">
+            <div class="mentor-card reveal" style="--delay: 0.08s;">
+                <div class="mentor-card__avatar">AN</div>
+                <div class="mentor-card__name">Anna Nowak</div>
+                <div class="mentor-card__meta">Angielski, C2 · CELTA</div>
+                <p>Specjalizuje się w kursach biznesowych i rozmowach kwalifikacyjnych.</p>
+            </div>
+            <div class="mentor-card reveal" style="--delay: 0.14s;">
+                <div class="mentor-card__avatar">MW</div>
+                <div class="mentor-card__name">Michał Wiśniewski</div>
+                <div class="mentor-card__meta">Niemiecki, C1 · Goethe</div>
+                <p>Prowadzi kursy intensywne oraz przygotowanie do egzaminów językowych.</p>
+            </div>
+            <div class="mentor-card reveal" style="--delay: 0.2s;">
+                <div class="mentor-card__avatar">LR</div>
+                <div class="mentor-card__name">Laura Rossi</div>
+                <div class="mentor-card__meta">Włoski, C2 · Native speaker</div>
+                <p>Konwersacje dla dorosłych i kursy kulturowe z elementami podróży.</p>
+            </div>
+            <div class="mentor-card reveal" style="--delay: 0.26s;">
+                <div class="mentor-card__avatar">PG</div>
+                <div class="mentor-card__name">Pierre Lefevre</div>
+                <div class="mentor-card__meta">Francuski, C2 · DELF</div>
+                <p>Przygotowanie do egzaminów oraz kursy indywidualne 90 minut.</p>
+            </div>
+        </div>
+        <div class="center">
+            <a class="btn btn--primary" asp-controller="Oferta" asp-action="Kursy">Przejdź do oferty</a>
+        </div>
+    </div>
+</section>

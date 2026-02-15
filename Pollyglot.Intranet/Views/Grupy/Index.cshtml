@@ -1,0 +1,51 @@
+@model IEnumerable<Pollyglot.Data.Data.Organizacja.Grupa>
+
+@{
+    ViewData["Title"] = "Grupy";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Grupy</h1>
+        <p class="page-subtitle">Zarządzanie grupami zajęciowymi.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Dodaj grupę</a>
+</div>
+
+<div class="table-toolbar">
+    <input class="form-control" data-table-search data-target="#grupy-table" placeholder="Szukaj po nazwie grupy, lektorze, kursie..." />
+</div>
+
+<div class="card table-responsive">
+    <table class="table table-striped table-hover" id="grupy-table">
+        <thead>
+            <tr>
+                <th>Kurs</th>
+                <th>Lektor</th>
+                <th>Podręcznik</th>
+                <th>Sala</th>
+                <th>Nazwa</th>
+                <th>Dzień tygodnia</th>
+                <th>Start</th>
+                <th>Koniec</th>
+                <th>Tryb</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="row-link" tabindex="0" data-row-link="@Url.Action("Details", new { id = item.GrupaId })">
+                <td>@(item.Kurs?.NazwaKursu ?? "—")</td>
+                <td>@(item.Lektor == null ? "—" : $"{item.Lektor.Imie} {item.Lektor.Nazwisko}")</td>
+                <td>@(item.Podrecznik?.Tytul ?? "—")</td>
+                <td>@(item.Sala?.Nazwa ?? "—")</td>
+                <td>@item.Nazwa</td>
+                <td>@(string.IsNullOrWhiteSpace(item.DzienTygodnia) ? "—" : item.DzienTygodnia)</td>
+                <td>@(item.GodzinaStart?.ToString("HH:mm") ?? "—")</td>
+                <td>@(item.GodzinaKoniec?.ToString("HH:mm") ?? "—")</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Tryb) ? "—" : item.Tryb)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

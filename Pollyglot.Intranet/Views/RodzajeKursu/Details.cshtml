@@ -1,0 +1,34 @@
+﻿@model Pollyglot.Data.Data.Slowniki.RodzajKursu
+
+@{
+    ViewData["Title"] = "Szczegóły rodzaju kursu";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły rodzaju kursu</h1>
+        <p class="page-subtitle">Informacje o rodzaju kursu.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.RodzajKursuId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.RodzajKursuId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Nazwa</th>
+                <td>@Model.Nazwa</td>
+            </tr>
+            <tr>
+                <th>Opis</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Opis) ? "-" : Model.Opis)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

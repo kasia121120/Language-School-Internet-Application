@@ -1,0 +1,333 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Pollyglot.Intranet
+build_property.RootNamespace = Pollyglot.Intranet
+build_property.ProjectDir = C:\Users\Lenovo\Desktop\int\Pollyglot\Pollyglot.Intranet\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Lenovo\Desktop\int\Pollyglot\Pollyglot.Intranet
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Dashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Grupy/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR3J1cHlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Grupy/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR3J1cHlcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Grupy/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR3J1cHlcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Grupy/DodajUcznia.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR3J1cHlcRG9kYWpVY3puaWEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Grupy/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR3J1cHlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Grupy/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR3J1cHlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Jezyki/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSmV6eWtpXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Jezyki/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSmV6eWtpXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Jezyki/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSmV6eWtpXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Jezyki/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSmV6eWtpXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Jezyki/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSmV6eWtpXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Kursy/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3Vyc3lcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Kursy/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3Vyc3lcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Kursy/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3Vyc3lcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Kursy/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3Vyc3lcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Kursy/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS3Vyc3lcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Lektorzy/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVrdG9yenlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Lektorzy/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVrdG9yenlcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Lektorzy/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVrdG9yenlcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Lektorzy/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVrdG9yenlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Lektorzy/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVrdG9yenlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Obecnosci/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2JlY25vc2NpXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Obecnosci/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2JlY25vc2NpXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Obecnosci/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2JlY25vc2NpXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Obecnosci/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2JlY25vc2NpXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Obecnosci/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2JlY25vc2NpXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Oceny/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2NlbnlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Oceny/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2NlbnlcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Oceny/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2NlbnlcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Oceny/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2NlbnlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Oceny/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2NlbnlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Platnosci/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhdG5vc2NpXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Platnosci/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhdG5vc2NpXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Platnosci/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhdG5vc2NpXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Platnosci/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhdG5vc2NpXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Platnosci/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhdG5vc2NpXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Podreczniki/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcmVjem5pa2lcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Podreczniki/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcmVjem5pa2lcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Podreczniki/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcmVjem5pa2lcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Podreczniki/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcmVjem5pa2lcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Podreczniki/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcmVjem5pa2lcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/RodzajeKursu/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm9kemFqZUt1cnN1XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/RodzajeKursu/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm9kemFqZUt1cnN1XERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/RodzajeKursu/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm9kemFqZUt1cnN1XERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/RodzajeKursu/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm9kemFqZUt1cnN1XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/RodzajeKursu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm9kemFqZUt1cnN1XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Sale/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Sale/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Sale/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Sale/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Sale/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Shared/_Sidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9TaWRlYmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Shared/_Topbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ub3BiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/UczenKursy/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6ZW5LdXJzeVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/UczenKursy/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6ZW5LdXJzeVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/UczenKursy/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6ZW5LdXJzeVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/UczenKursy/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6ZW5LdXJzeVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/UczenKursy/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6ZW5LdXJzeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Uczniowie/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6bmlvd2llXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Uczniowie/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6bmlvd2llXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Uczniowie/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6bmlvd2llXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Uczniowie/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6bmlvd2llXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Uczniowie/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVWN6bmlvd2llXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Zajecia/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWmFqZWNpYVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Zajecia/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWmFqZWNpYVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Zajecia/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWmFqZWNpYVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Zajecia/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWmFqZWNpYVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Zajecia/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWmFqZWNpYVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Lenovo/Desktop/int/Pollyglot/Pollyglot.Intranet/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-3w36q2xft9

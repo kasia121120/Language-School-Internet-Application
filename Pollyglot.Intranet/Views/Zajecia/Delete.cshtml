@@ -1,0 +1,46 @@
+@model Pollyglot.Data.Data.Zajecia.Zajecie
+
+@{
+    ViewData["Title"] = "Usuń zajęcia";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Usuń zajęcia</h1>
+        <p class="page-subtitle">Czy na pewno chcesz usunąć ten rekord?</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Grupa</th>
+                <td>@(Model.Grupa?.Nazwa ?? "—")</td>
+            </tr>
+            <tr>
+                <th>Lektor</th>
+                <td>@(Model.Lektor == null ? "—" : $"{Model.Lektor.Imie} {Model.Lektor.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Data</th>
+                <td>@(Model.Data?.ToString("yyyy-MM-dd") ?? "—")</td>
+            </tr>
+            <tr>
+                <th>Godzina start</th>
+                <td>@(Model.GodzinaStart?.ToString("HH:mm") ?? "—")</td>
+            </tr>
+            <tr>
+                <th>Temat</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Temat) ? "—" : Model.Temat)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form asp-action="Delete" class="form-actions">
+        <input type="hidden" asp-for="ZajeciaId" />
+        <button type="submit" class="btn btn-danger">Usuń</button>
+        <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+    </form>
+</div>

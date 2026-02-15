@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pollyglot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Pollyglot.PortalWWW.styles.css" asp-append-version="true" />
+</head>
+<body class="site">
+    <header class="site-header">
+        <div class="shell">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <div class="brand__mark">P</div>
+                <div class="brand__text">Pollyglot</div>
+            </a>
+            <nav class="site-nav">
+                <a asp-controller="Home" asp-action="ONas">O nas</a>
+                <a asp-controller="Home" asp-action="Kursy">Kursy</a>
+                <a asp-controller="Oferta" asp-action="Kursy">Oferta kursów</a>
+                <a asp-controller="Home" asp-action="Aktualnosci">Aktualności</a>
+            </nav>
+            <div class="nav-cta">
+                @{
+                    var cartItems = Context.Session.GetObject<List<CartItemVm>>("KOSZYK") ?? new List<CartItemVm>();
+                    var cartCount = cartItems.Sum(item => item.Ilosc);
+                }
+                <a class="nav-cart" asp-controller="Koszyk" asp-action="Index" aria-label="Koszyk">
+                    <span class="nav-cart__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+                            <path d="M6.5 6H20l-1.7 7.2a2 2 0 0 1-2 1.5H9.3a2 2 0 0 1-2-1.5L5.4 3.5H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9.2" cy="19" r="1.6" fill="currentColor"/>
+                            <circle cx="16.6" cy="19" r="1.6" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    @if (cartCount > 0)
+                    {
+                        <span class="nav-cart__count nav-cart__count--pulse">@cartCount</span>
+                    }
+                </a>
+                <a class="btn btn--ghost" href="#login">Zaloguj się</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <div class="login-modal" id="login">
+        <div class="login-modal__backdrop"></div>
+        <div class="login-modal__card">
+            <a class="login-modal__close" href="#" aria-label="Zamknij">x</a>
+            <div class="login-modal__logo">P</div>
+            <div class="login-modal__title">Pollyglot Admin</div>
+            <div class="login-modal__subtitle">Zaloguj się do panelu administracyjnego</div>
+            <form class="login-form" id="login-form" action="http://localhost:5207" method="get" novalidate>
+                <label class="login-form__label" for="login-email">Email</label>
+                <input class="login-form__input" id="login-email" name="email" type="email" placeholder="twoj@email.com" required />
+                <label class="login-form__label" for="login-pass">Hasło</label>
+                <input class="login-form__input" id="login-pass" name="password" type="password" placeholder="********" required />
+                <button class="btn btn--primary login-form__submit" type="submit">Zaloguj się</button>
+                <div class="login-form__message login-form__message--error" role="status" aria-live="polite"></div>
+            </form>
+            <div class="login-modal__footer">(c) 2026 Pollyglot. Wszelkie prawa zastrzeżone.</div>
+        </div>
+    </div>
+
+    <div class="login-modal" id="rozmowa">
+        <div class="login-modal__backdrop"></div>
+        <div class="login-modal__card">
+            <a class="login-modal__close" href="#" aria-label="Zamknij">x</a>
+            <div class="login-modal__logo">P</div>
+            <div class="login-modal__title">Umów rozmowę</div>
+            <div class="login-modal__subtitle">Zostaw kontakt, a oddzwonimy w dogodnym terminie.</div>
+            <form class="login-form" id="call-form" novalidate>
+                <label class="login-form__label" for="call-phone">Numer telefonu</label>
+                <input class="login-form__input" id="call-phone" name="phone" type="tel" placeholder="np. 600123456" required pattern="^[0-9]{9}$" />
+                <label class="login-form__label" for="call-course">Interesujący kurs</label>
+                <input class="login-form__input" id="call-course" name="course" type="text" placeholder="np. Angielski B1, online" required maxlength="120" />
+                <label class="login-form__label" for="call-note">Krótka informacja</label>
+                <textarea class="login-form__input login-form__textarea" id="call-note" name="note" rows="3" placeholder="Co jest dla Ciebie ważne?" required maxlength="300"></textarea>
+                <label class="login-form__label" for="call-time">Dogodny termin rozmowy</label>
+                <input class="login-form__input" id="call-time" name="time" type="text" placeholder="np. wtorek 18:00-20:00" required maxlength="80" />
+                <button class="btn btn--primary login-form__submit" type="submit">Wyślij zgłoszenie</button>
+                <div class="login-form__message" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer" id="kontakt">
+        <div class="shell footer__grid">
+            <div>
+                <div class="brand brand--footer">
+                    <div class="brand__mark">P</div>
+                    <div class="brand__text">Pollyglot</div>
+                </div>
+                <p class="footer__text">
+                    Nowoczesna szkoła językowa. Kursy online i stacjonarne dopasowane do Twoich celów.
+                </p>
+                <div class="footer__socials">
+                    <span>fb</span>
+                    <span>ig</span>
+                    <span>in</span>
+                </div>
+            </div>
+            <div>
+                <div class="footer__title">Szybkie linki</div>
+                <a asp-controller="Home" asp-action="ONas">O nas</a>
+                <a asp-controller="Home" asp-action="Kursy">Kursy</a>
+                <a asp-controller="Oferta" asp-action="Kursy">Oferta kursów</a>
+                <a asp-controller="Home" asp-action="Aktualnosci">Aktualności</a>
+            </div>
+            <div>
+                <div class="footer__title">Kontakt</div>
+                <div class="footer__contact">ul. Główna 123</div>
+                <div class="footer__contact">00-001 Warszawa</div>
+                <div class="footer__contact">+48 123 456 789</div>
+                <div class="footer__contact">kontakt@pollyglot.pl</div>
+            </div>
+        </div>
+        <div class="shell footer__bottom">
+            <span>(c) 2026 Pollyglot. Wszelkie prawa zastrzeżone.</span>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

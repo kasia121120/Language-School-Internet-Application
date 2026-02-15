@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Pollyglot.Data.Data.Zajecia.Zajecie>
+
+@{
+    ViewData["Title"] = "Zajęcia";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Zajęcia</h1>
+        <p class="page-subtitle">Harmonogram i Szczegóły zajęć.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Dodaj zajęcia</a>
+</div>
+
+<div class="table-toolbar">
+    <input class="form-control" data-table-search data-target="#zajecia-table" placeholder="Szukaj po temacie, grupie, lektorze..." />
+</div>
+
+<div class="card table-responsive">
+    <table class="table table-striped table-hover" id="zajecia-table">
+        <thead>
+            <tr>
+                <th>Grupa</th>
+                <th>Lektor</th>
+                <th>Sala</th>
+                <th>Uczeń</th>
+                <th>Data</th>
+                <th>Start</th>
+                <th>Koniec</th>
+                <th>Temat</th>
+                <th>Uwagi</th>
+                <th>Tryb</th>
+                <th>Dzień tygodnia</th>
+                <th>Rodzaj zajęć</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="row-link" tabindex="0" data-row-link="@Url.Action("Details", new { id = item.ZajeciaId })">
+                <td>@(item.Grupa?.Nazwa ?? "-")</td>
+                <td>@(item.Lektor == null ? "-" : $"{item.Lektor.Imie} {item.Lektor.Nazwisko}")</td>
+                <td>@(item.Sala?.Nazwa ?? "-")</td>
+                <td>@(item.Uczen == null ? "-" : $"{item.Uczen.Imie} {item.Uczen.Nazwisko}")</td>
+                <td>@(item.Data?.ToString("yyyy-MM-dd") ?? "-")</td>
+                <td>@(item.GodzinaStart?.ToString("HH:mm") ?? "-")</td>
+                <td>@(item.GodzinaKoniec?.ToString("HH:mm") ?? "-")</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Temat) ? "-" : item.Temat)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Uwagi) ? "-" : item.Uwagi)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Tryb) ? "-" : item.Tryb)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.DzienTygodnia) ? "-" : item.DzienTygodnia)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.RodzajZajec) ? "-" : item.RodzajZajec)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+

@@ -1,0 +1,58 @@
+﻿@model Pollyglot.Data.Data.Finanse.Platnosc
+
+@{
+    ViewData["Title"] = "Szczegóły płatności";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły płatności</h1>
+        <p class="page-subtitle">Informacje o płatności.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.PlatnoscId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.PlatnoscId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Uczeń</th>
+                <td>@(Model.Uczen == null ? "-" : $"{Model.Uczen.Imie} {Model.Uczen.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Kurs</th>
+                <td>@(Model.Kurs?.NazwaKursu ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Okres</th>
+                <td>@Model.Okres</td>
+            </tr>
+            <tr>
+                <th>Kwota</th>
+                <td>@(Model.Kwota?.ToString("0.00") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Data płatności</th>
+                <td>@(Model.DataPlatnosci?.ToString("yyyy-MM-dd") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Metoda</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Metoda) ? "-" : Model.Metoda)</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Status) ? "-" : Model.Status)</td>
+            </tr>
+            <tr>
+                <th>Uwagi</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Uwagi) ? "-" : Model.Uwagi)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

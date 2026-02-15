@@ -1,0 +1,50 @@
+@model Pollyglot.Data.Data.Relacje.UczenKurs
+
+@{
+    ViewData["Title"] = "Usuń przypisanie";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Usuń przypisanie</h1>
+        <p class="page-subtitle">Czy na pewno chcesz usunąć ten wpis?</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Details" asp-route-id="@Model?.UczenKursId">Powrót do szczegółów</a>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Uczeń</th>
+                <td>@(Model.Uczen == null ? "-" : $"{Model.Uczen.Imie} {Model.Uczen.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Kurs</th>
+                <td>@(Model.Kurs?.NazwaKursu ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Język</th>
+                <td>@(Model.Jezyk?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Rodzaj kursu</th>
+                <td>@(Model.RodzajKursu?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Lektor</th>
+                <td>@(Model.Lektor == null ? "-" : $"{Model.Lektor.Imie} {Model.Lektor.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Podręcznik</th>
+                <td>@(Model.Podrecznik?.Tytul ?? "-")</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form asp-action="Delete" class="form-actions">
+        <input type="hidden" asp-for="UczenKursId" />
+        <button type="submit" class="btn btn-danger">Usuń</button>
+        <a class="btn btn-outline" asp-action="Details" asp-route-id="@Model?.UczenKursId">Anuluj</a>
+    </form>
+</div>

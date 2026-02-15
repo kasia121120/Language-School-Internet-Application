@@ -1,0 +1,148 @@
+@model Pollyglot.Data.Data.Relacje.UczenKurs
+
+@{
+    ViewData["Title"] = "Edycja przypisania";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edycja przypisania</h1>
+        <p class="page-subtitle">Zaktualizuj informacje o zajęciach indywidualnych.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Details" asp-route-id="@Model?.UczenKursId">Powrót do szczegółów</a>
+</div>
+
+<div class="card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="UczenKursId" />
+        <input type="hidden" asp-for="Status" />
+        <div class="form-group">
+            <label asp-for="UczenId" class="control-label"></label>
+            <select asp-for="UczenId" class="form-control" asp-items="ViewBag.UczenId"></select>
+            <span asp-validation-for="UczenId" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="KursId" class="control-label"></label>
+            <select asp-for="KursId" class="form-control" asp-items="ViewBag.KursId" id="KursId">
+                <option value="">Wybierz kurs</option>
+            </select>
+            <span asp-validation-for="KursId" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="JezykId" class="control-label"></label>
+            <select id="JezykIdDisplay" class="form-control" asp-items="ViewBag.JezykId" disabled></select>
+            <input asp-for="JezykId" type="hidden" />
+            <span asp-validation-for="JezykId" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="RodzajKursuId" class="control-label"></label>
+            <select id="RodzajKursuIdDisplay" class="form-control" asp-items="ViewBag.RodzajKursuId" disabled></select>
+            <input asp-for="RodzajKursuId" type="hidden" />
+            <span asp-validation-for="RodzajKursuId" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="LektorId" class="control-label"></label>
+            <select asp-for="LektorId" class="form-control" asp-items="ViewBag.LektorId" id="LektorId" data-current="@Model?.LektorId"></select>
+            <span asp-validation-for="LektorId" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PodrecznikId" class="control-label"></label>
+            <select asp-for="PodrecznikId" class="form-control" asp-items="ViewBag.PodrecznikId" id="PodrecznikId" data-current="@Model?.PodrecznikId"></select>
+            <span asp-validation-for="PodrecznikId" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz</button>
+            <a class="btn btn-outline" asp-action="Details" asp-route-id="@Model?.UczenKursId">Anuluj</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const kursSelect = document.getElementById("KursId");
+            const jezykSelect = document.getElementById("JezykId");
+            const rodzajSelect = document.getElementById("RodzajKursuId");
+            const jezykDisplay = document.getElementById("JezykIdDisplay");
+            const rodzajDisplay = document.getElementById("RodzajKursuIdDisplay");
+            const lektorSelect = document.getElementById("LektorId");
+            const podrecznikSelect = document.getElementById("PodrecznikId");
+
+            if (!kursSelect || !jezykSelect || !rodzajSelect || !jezykDisplay || !rodzajDisplay || !lektorSelect || !podrecznikSelect) {
+                return;
+            }
+
+            const resetSelect = (select, placeholder) => {
+                select.innerHTML = "";
+                const option = document.createElement("option");
+                option.value = "";
+                option.textContent = placeholder;
+                select.append(option);
+            };
+
+            const fillOptions = (select, items, valueKey, textKey, selectedId) => {
+                items.forEach((item) => {
+                    const option = document.createElement("option");
+                    option.value = item[valueKey];
+                    option.textContent = item[textKey];
+                    if (selectedId && String(item[valueKey]) === String(selectedId)) {
+                        option.selected = true;
+                    }
+                    select.append(option);
+                });
+            };
+
+            const loadByKurs = async (kursId, selectedLektorId, selectedPodrecznikId) => {
+                resetSelect(lektorSelect, "Wybierz lektora");
+                resetSelect(podrecznikSelect, "Wybierz podręcznik");
+
+                if (!kursId) {
+                    jezykSelect.value = "";
+                    rodzajSelect.value = "";
+                    jezykDisplay.value = "";
+                    rodzajDisplay.value = "";
+                    return;
+                }
+
+                const [kursInfoRes, lektorzyRes, podrecznikiRes] = await Promise.all([
+                    fetch(`@Url.Action("KursInfo", "UczenKursy")?kursId=${kursId}`),
+                    fetch(`@Url.Action("LektorzyByKurs", "UczenKursy")?kursId=${kursId}`),
+                    fetch(`@Url.Action("PodrecznikiByKurs", "UczenKursy")?kursId=${kursId}`)
+                ]);
+
+                if (kursInfoRes.ok) {
+                    const kursInfo = await kursInfoRes.json();
+                    if (kursInfo) {
+                        jezykSelect.value = kursInfo.jezykId;
+                        rodzajSelect.value = kursInfo.rodzajKursuId;
+                        jezykDisplay.value = kursInfo.jezykId;
+                        rodzajDisplay.value = kursInfo.rodzajKursuId;
+                    }
+                }
+
+                if (lektorzyRes.ok) {
+                    const lektorzy = await lektorzyRes.json();
+                    fillOptions(lektorSelect, lektorzy, "lektorId", "fullName", selectedLektorId);
+                }
+
+                if (podrecznikiRes.ok) {
+                    const podreczniki = await podrecznikiRes.json();
+                    fillOptions(podrecznikSelect, podreczniki, "podrecznikId", "tytul", selectedPodrecznikId);
+                }
+            };
+
+            kursSelect.addEventListener("change", (event) => {
+                loadByKurs(event.target.value);
+            });
+
+            if (kursSelect.value) {
+                loadByKurs(
+                    kursSelect.value,
+                    lektorSelect.getAttribute("data-current"),
+                    podrecznikSelect.getAttribute("data-current")
+                );
+            }
+        })();
+    </script>
+}

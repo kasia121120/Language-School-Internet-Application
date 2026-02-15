@@ -1,0 +1,45 @@
+@model CartVm
+
+@{
+    ViewData["Title"] = "Potwierdzenie";
+}
+
+<section class="section section--alt">
+    <div class="shell">
+        <div class="section__head">
+            <div class="section__title">Zamówienie przyjęte</div>
+            <p>Dziękujemy! Poniżej znajdziesz podsumowanie zamówienia.</p>
+        </div>
+
+        <div class="cart cart--summary">
+            <div class="cart__header">
+                <div>Kurs</div>
+                <div>Cena</div>
+                <div>Ilość</div>
+                <div>Suma</div>
+            </div>
+            @foreach (var item in Model.Items)
+            {
+                <div class="cart__row">
+                    <div>
+                        <div class="cart__title">@item.NazwaKursu</div>
+                        <div class="cart__meta">@item.JezykNazwa · @item.RodzajKursuNazwa</div>
+                    </div>
+                    <div>@item.CenaMiesieczna.ToString("0.00") zł</div>
+                    <div>@item.Ilosc</div>
+                    <div>@((item.CenaMiesieczna * item.Ilosc).ToString("0.00")) zł</div>
+                </div>
+            }
+        </div>
+
+        <div class="cart__summary">
+            <div class="cart__total">
+                Razem: <strong>@(Model.Razem.ToString("0.00")) zł</strong>
+            </div>
+            <div class="cart__actions">
+                <a class="btn btn--ghost" asp-controller="Oferta" asp-action="Kursy">Wróć do kursów</a>
+                <a class="btn btn--primary" asp-controller="Home" asp-action="Index">Strona główna</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,39 @@
+@model Pollyglot.Data.Data.Slowniki.Jezyk
+
+@{
+    ViewData["Title"] = "Edycja języka";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edycja języka</h1>
+        <p class="page-subtitle">Zaktualizuj dane języka.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="JezykId" />
+        <div class="form-group">
+            <label asp-for="Kod" class="control-label"></label>
+            <input asp-for="Kod" class="form-control" />
+            <span asp-validation-for="Kod" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Nazwa" class="control-label"></label>
+            <input asp-for="Nazwa" class="form-control" />
+            <span asp-validation-for="Nazwa" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Opis" class="control-label"></label>
+            <input asp-for="Opis" class="form-control" />
+            <span asp-validation-for="Opis" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>

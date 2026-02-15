@@ -1,0 +1,172 @@
+@model Pollyglot.Data.Data.Zajecia.Zajecie
+
+@{
+    ViewData["Title"] = "Szczegóły zajęć";
+    var obecnosci = Model.Obecnosc?.ToList() ?? new List<Pollyglot.Data.Data.Zajecia.Obecnosc>();
+    var uczniowieZGrupy = Model.Grupa?.GrupaUczen?
+        .Where(gu => gu.Uczen != null)
+        .Select(gu => gu.Uczen)
+        .ToList() ?? new List<Pollyglot.Data.Data.Osoby.Uczen>();
+
+    var uczniowie = Model.GrupaId.HasValue
+        ? uczniowieZGrupy
+        : (Model.Uczen != null ? new List<Pollyglot.Data.Data.Osoby.Uczen> { Model.Uczen } : new List<Pollyglot.Data.Data.Osoby.Uczen>());
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły zajęć</h1>
+        <p class="page-subtitle">Informacje o spotkaniu.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.ZajeciaId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.ZajeciaId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Grupa</th>
+                <td>@(Model.Grupa?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Lektor</th>
+                <td>@(Model.Lektor == null ? "-" : $"{Model.Lektor.Imie} {Model.Lektor.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Sala</th>
+                <td>@(Model.Sala?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Uczeń</th>
+                <td>@(Model.Uczen == null ? "-" : $"{Model.Uczen.Imie} {Model.Uczen.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Data</th>
+                <td>@(Model.Data?.ToString("yyyy-MM-dd") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Godzina start</th>
+                <td>@(Model.GodzinaStart?.ToString("HH:mm") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Godzina koniec</th>
+                <td>@(Model.GodzinaKoniec?.ToString("HH:mm") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Temat</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Temat) ? "-" : Model.Temat)</td>
+            </tr>
+            <tr>
+                <th>Uwagi</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Uwagi) ? "-" : Model.Uwagi)</td>
+            </tr>
+            <tr>
+                <th>Tryb</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Tryb) ? "-" : Model.Tryb)</td>
+            </tr>
+            <tr>
+                <th>Dzień tygodnia</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.DzienTygodnia) ? "-" : Model.DzienTygodnia)</td>
+            </tr>
+            <tr>
+                <th>Rodzaj zajęć</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.RodzajZajec) ? "-" : Model.RodzajZajec)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div class="page-header">
+        <div>
+            <h2 class="admin-section-title">Obecności</h2>
+        </div>
+    </div>
+    @if (uczniowie.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Uczeń</th>
+                        <th>Status</th>
+                        <th>Uwagi</th>
+                        <th>Akcja</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var uczen in uczniowie.OrderBy(u => u.Nazwisko).ThenBy(u => u.Imie))
+                {
+                    var obec = obecnosci.FirstOrDefault(o => o.UczenId == uczen.UczenId);
+                    <tr>
+                        <td>@($"{uczen.Imie} {uczen.Nazwisko}")</td>
+                        <td>@(string.IsNullOrWhiteSpace(obec?.Status) ? "—" : obec.Status)</td>
+                        <td>@(string.IsNullOrWhiteSpace(obec?.Uwagi) ? "—" : obec.Uwagi)</td>
+                        <td>
+                            @if (obec != null)
+                            {
+                                <a class="btn btn-sm btn-outline" asp-controller="Obecnosci" asp-action="Edit" asp-route-id="@obec.ObecnoscId">Edytuj status</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline" asp-controller="Obecnosci" asp-action="Create" asp-route-uczenId="@uczen.UczenId" asp-route-zajeciaId="@Model?.ZajeciaId">Ustaw status</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="muted">Brak uczniów do wyświetlenia.</div>
+    }
+</div>
+
+<div class="card">
+    <div class="page-header">
+        <div>
+            <h2 class="admin-section-title">Oceny</h2>
+        </div>
+        <a class="btn btn-outline" asp-controller="Oceny" asp-action="Create" asp-route-zajeciaId="@Model?.ZajeciaId">Dodaj ocenę</a>
+    </div>
+    @if (Model?.Ocena != null && Model.Ocena.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Uczeń</th>
+                        <th>Rodzaj</th>
+                        <th>Wartość</th>
+                        <th>Temat</th>
+                        <th>Data oceny</th>
+                        <th>Data zajęć</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var ocena in Model.Ocena.OrderByDescending(o => o.DataOceny))
+                {
+                    <tr>
+                        <td>@(ocena.Uczen == null ? "-" : $"{ocena.Uczen.Imie} {ocena.Uczen.Nazwisko}")</td>
+                        <td>@(string.IsNullOrWhiteSpace(ocena.Rodzaj) ? "-" : ocena.Rodzaj)</td>
+                        <td>@(string.IsNullOrWhiteSpace(ocena.Wartosc) ? "-" : ocena.Wartosc)</td>
+                        <td>@(string.IsNullOrWhiteSpace(ocena.TematOceny) ? "-" : ocena.TematOceny)</td>
+                        <td>@(ocena.DataOceny?.ToString("yyyy-MM-dd") ?? "-")</td>
+                        <td>@(Model.Data?.ToString("yyyy-MM-dd") ?? "-")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="muted">Brak ocen do wyświetlenia.</div>
+    }
+</div>

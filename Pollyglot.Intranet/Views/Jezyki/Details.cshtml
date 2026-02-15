@@ -1,0 +1,38 @@
+﻿@model Pollyglot.Data.Data.Slowniki.Jezyk
+
+@{
+    ViewData["Title"] = "Szczegóły języka";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły języka</h1>
+        <p class="page-subtitle">Informacje o języku w słowniku.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.JezykId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.JezykId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Kod</th>
+                <td>@Model.Kod</td>
+            </tr>
+            <tr>
+                <th>Nazwa</th>
+                <td>@Model.Nazwa</td>
+            </tr>
+            <tr>
+                <th>Opis</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Opis) ? "-" : Model.Opis)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

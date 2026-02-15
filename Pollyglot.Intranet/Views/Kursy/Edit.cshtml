@@ -1,0 +1,52 @@
+@model Pollyglot.Data.Data.Organizacja.Kurs
+
+@{
+    ViewData["Title"] = "Edycja kursu";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edycja kursu</h1>
+        <p class="page-subtitle">Zaktualizuj dane kursu.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="KursId" />
+        <div class="form-group">
+            <label asp-for="JezykId" class="control-label"></label>
+            <select asp-for="JezykId" class="form-control" asp-items="ViewBag.JezykId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="RodzajKursuId" class="control-label"></label>
+            <select asp-for="RodzajKursuId" class="form-control" asp-items="ViewBag.RodzajKursuId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="NazwaKursu" class="control-label"></label>
+            <input asp-for="NazwaKursu" class="form-control" />
+            <span asp-validation-for="NazwaKursu" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Poziom" class="control-label"></label>
+            <input asp-for="Poziom" class="form-control" />
+            <span asp-validation-for="Poziom" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="CenaMiesieczna" class="control-label"></label>
+            <input asp-for="CenaMiesieczna" class="form-control" />
+            <span asp-validation-for="CenaMiesieczna" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Tryb" class="control-label"></label>
+            <input asp-for="Tryb" class="form-control" />
+            <span asp-validation-for="Tryb" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>

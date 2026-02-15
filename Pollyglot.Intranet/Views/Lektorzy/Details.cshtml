@@ -1,0 +1,54 @@
+﻿@model Pollyglot.Data.Data.Osoby.Lektor
+
+@{
+    ViewData["Title"] = "Szczegóły lektora";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły lektora</h1>
+        <p class="page-subtitle">Najważniejsze informacje o lektorze.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.LektorId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.LektorId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Imię</th>
+                <td>@Model.Imie</td>
+            </tr>
+            <tr>
+                <th>Nazwisko</th>
+                <td>@Model.Nazwisko</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Email) ? "-" : Model.Email)</td>
+            </tr>
+            <tr>
+                <th>Telefon</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Telefon) ? "-" : Model.Telefon)</td>
+            </tr>
+            <tr>
+                <th>Stawka godzinowa</th>
+                <td>@Model.StawkaGodzinowa.ToString("0.00")</td>
+            </tr>
+            <tr>
+                <th>Forma zatrudnienia</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.FormaZatrudnienia) ? "-" : Model.FormaZatrudnienia)</td>
+            </tr>
+            <tr>
+                <th>Data zatrudnienia</th>
+                <td>@(Model.DataZatrudnienia?.ToString("yyyy-MM-dd") ?? "-")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

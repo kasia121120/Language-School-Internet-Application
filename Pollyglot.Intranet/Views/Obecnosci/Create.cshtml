@@ -1,0 +1,45 @@
+@model Pollyglot.Data.Data.Zajecia.Obecnosc
+
+@{
+    ViewData["Title"] = "Nowa obecność";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Nowa obecność</h1>
+        <p class="page-subtitle">Zarejestruj obecność ucznia na zajęciach.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="ZajeciaId" class="control-label"></label>
+            <select asp-for="ZajeciaId" class="form-control" asp-items="ViewBag.ZajeciaId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="UczenId" class="control-label"></label>
+            <select asp-for="UczenId" class="form-control" asp-items="ViewBag.UczenId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="Status" class="control-label"></label>
+            <select asp-for="Status" class="form-control">
+                <option value="">Wybierz status</option>
+                <option value="obecny">Obecny</option>
+                <option value="nieobecny">Nieobecny</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Uwagi" class="control-label"></label>
+            <input asp-for="Uwagi" class="form-control" />
+            <span asp-validation-for="Uwagi" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>

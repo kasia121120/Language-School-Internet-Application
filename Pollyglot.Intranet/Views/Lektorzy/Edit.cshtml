@@ -1,0 +1,59 @@
+@model Pollyglot.Data.Data.Osoby.Lektor
+
+@{
+    ViewData["Title"] = "Edycja lektora";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edycja lektora</h1>
+        <p class="page-subtitle">Zaktualizuj dane lektora.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="LektorId" />
+        <div class="form-group">
+            <label asp-for="Imie" class="control-label"></label>
+            <input asp-for="Imie" class="form-control" />
+            <span asp-validation-for="Imie" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Nazwisko" class="control-label"></label>
+            <input asp-for="Nazwisko" class="form-control" />
+            <span asp-validation-for="Nazwisko" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Telefon" class="control-label"></label>
+            <input asp-for="Telefon" class="form-control" />
+            <span asp-validation-for="Telefon" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="StawkaGodzinowa" class="control-label"></label>
+            <input asp-for="StawkaGodzinowa" class="form-control" />
+            <span asp-validation-for="StawkaGodzinowa" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FormaZatrudnienia" class="control-label"></label>
+            <input asp-for="FormaZatrudnienia" class="form-control" />
+            <span asp-validation-for="FormaZatrudnienia" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="DataZatrudnienia" class="control-label"></label>
+            <input asp-for="DataZatrudnienia" type="date" class="form-control" />
+            <span asp-validation-for="DataZatrudnienia" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>

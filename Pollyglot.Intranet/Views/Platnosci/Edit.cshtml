@@ -1,0 +1,63 @@
+﻿@model Pollyglot.Data.Data.Finanse.Platnosc
+
+@{
+    ViewData["Title"] = "Edycja płatności";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edycja płatności</h1>
+        <p class="page-subtitle">Zaktualizuj dane płatności.</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="PlatnoscId" />
+        <div class="form-group">
+            <label asp-for="UczenId" class="control-label"></label>
+            <select asp-for="UczenId" class="form-control" asp-items="ViewBag.UczenId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="KursId" class="control-label"></label>
+            <select asp-for="KursId" class="form-control" asp-items="ViewBag.KursId"></select>
+        </div>
+        <div class="form-group">
+            <label asp-for="Okres" class="control-label"></label>
+            <input asp-for="Okres" type="month" class="form-control" />
+            <span asp-validation-for="Okres" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Kwota" class="control-label"></label>
+            <input asp-for="Kwota" class="form-control" />
+            <span asp-validation-for="Kwota" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="DataPlatnosci" class="control-label"></label>
+            <input asp-for="DataPlatnosci" type="date" class="form-control" />
+            <span asp-validation-for="DataPlatnosci" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Metoda" class="control-label"></label>
+            <input asp-for="Metoda" class="form-control" />
+            <span asp-validation-for="Metoda" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Status" class="control-label"></label>
+            <input asp-for="Status" class="form-control" />
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Uwagi" class="control-label"></label>
+            <input asp-for="Uwagi" class="form-control" />
+            <span asp-validation-for="Uwagi" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>
+

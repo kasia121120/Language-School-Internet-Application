@@ -1,0 +1,38 @@
+@model Pollyglot.Data.Data.Zajecia.Obecnosc
+
+@{
+    ViewData["Title"] = "Usuń obecność";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Usuń obecność</h1>
+        <p class="page-subtitle">Czy na pewno chcesz usunąć ten wpis?</p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Zajęcia</th>
+                <td>@(Model.Zajecia?.Data?.ToString("yyyy-MM-dd") ?? "—") @("•") @(string.IsNullOrWhiteSpace(Model.Zajecia?.Temat) ? "Bez tematu" : Model.Zajecia?.Temat)</td>
+            </tr>
+            <tr>
+                <th>Uczeń</th>
+                <td>@(Model.Uczen == null ? "—" : $"{Model.Uczen.Imie} {Model.Uczen.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Status) ? "—" : Model.Status)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form asp-action="Delete" class="form-actions">
+        <input type="hidden" asp-for="ObecnoscId" />
+        <button type="submit" class="btn btn-danger">Usuń</button>
+        <a class="btn btn-outline" asp-action="Index">Anuluj</a>
+    </form>
+</div>

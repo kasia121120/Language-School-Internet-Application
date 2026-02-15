@@ -1,0 +1,31 @@
+@model IReadOnlyList<NewsArticle>
+
+@{
+    ViewData["Title"] = "Aktualności";
+}
+
+<section class="section section--alt">
+    <div class="shell">
+        <div class="section__head reveal" style="--delay: 0.05s;">
+            <div class="section__title">Aktualności</div>
+            <p>Najnowsze informacje ze świata Pollyglot.</p>
+        </div>
+
+        <div class="cards cards--news">
+            @foreach (var article in Model)
+            {
+                <article class="card card--news reveal" style="--delay: 0.1s;">
+                    <div class="card__media media--wood">
+                        <span class="pill">@article.Category</span>
+                    </div>
+                    <div class="card__body">
+                        <div class="meta">@article.Date</div>
+                        <h3>@article.Title</h3>
+                        <p>@article.Summary</p>
+                        <a class="link" asp-controller="Home" asp-action="Artykul" asp-route-id="@article.Slug">Czytaj dalej -></a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

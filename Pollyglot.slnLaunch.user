@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Pollyglot.PortalWWW\\Pollyglot.PortalWWW.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Pollyglot.Intranet\\Pollyglot.Intranet.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

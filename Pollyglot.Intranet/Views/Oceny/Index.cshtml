@@ -1,0 +1,45 @@
+@model IEnumerable<Pollyglot.Data.Data.Zajecia.Ocena>
+
+@{
+    ViewData["Title"] = "Oceny";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Oceny</h1>
+        <p class="page-subtitle">Ewidencja ocen uczniów.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Dodaj ocenę</a>
+</div>
+
+<div class="table-toolbar">
+    <input class="form-control" data-table-search data-target="#oceny-table" placeholder="Szukaj po uczniu, rodzaju, temacie..." />
+</div>
+
+<div class="card table-responsive">
+    <table class="table table-striped table-hover" id="oceny-table">
+        <thead>
+            <tr>
+                <th>Uczeń</th>
+                <th>Zajęcia</th>
+                <th>Rodzaj</th>
+                <th>Wartość</th>
+                <th>Temat</th>
+                <th>Data oceny</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="row-link" tabindex="0" data-row-link="@Url.Action("Details", new { id = item.OcenaId })">
+                <td>@(item.Uczen == null ? "—" : $"{item.Uczen.Imie} {item.Uczen.Nazwisko}")</td>
+                <td>@(item.Zajecia?.Data?.ToString("yyyy-MM-dd") ?? "—") @("•") @(string.IsNullOrWhiteSpace(item.Zajecia?.Temat) ? "Bez tematu" : item.Zajecia?.Temat)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Rodzaj) ? "—" : item.Rodzaj)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.Wartosc) ? "—" : item.Wartosc)</td>
+                <td>@(string.IsNullOrWhiteSpace(item.TematOceny) ? "—" : item.TematOceny)</td>
+                <td>@(item.DataOceny?.ToString("yyyy-MM-dd") ?? "—")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

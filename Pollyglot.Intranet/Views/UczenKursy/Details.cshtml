@@ -1,0 +1,48 @@
+@model Pollyglot.Data.Data.Relacje.UczenKurs
+
+@{
+    ViewData["Title"] = "Szczegóły przypisania";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły przypisania</h1>
+        <p class="page-subtitle">Informacje o zajęciach indywidualnych ucznia.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.UczenKursId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.UczenKursId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Uczeń</th>
+                <td>@(Model.Uczen == null ? "-" : $"{Model.Uczen.Imie} {Model.Uczen.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Kurs</th>
+                <td>@(Model.Kurs?.NazwaKursu ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Język</th>
+                <td>@(Model.Jezyk?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Rodzaj kursu</th>
+                <td>@(Model.RodzajKursu?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Lektor</th>
+                <td>@(Model.Lektor == null ? "-" : $"{Model.Lektor.Imie} {Model.Lektor.Nazwisko}")</td>
+            </tr>
+            <tr>
+                <th>Podręcznik</th>
+                <td>@(Model.Podrecznik?.Tytul ?? "-")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

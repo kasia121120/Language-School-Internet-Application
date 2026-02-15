@@ -1,0 +1,71 @@
+@model CartVm
+
+@{
+    ViewData["Title"] = "Koszyk";
+}
+
+<section class="section section--alt">
+    <div class="shell">
+        <div class="section__head">
+            <div class="section__title">Twój koszyk</div>
+            <p>Sprawdź wybrane kursy i złóż zamówienie.</p>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert--success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert--error">@TempData["Error"]</div>
+        }
+
+        @if (!Model.Items.Any())
+        {
+            <div class="empty-state">Koszyk jest pusty. Wróć do oferty i dodaj kurs.</div>
+            <div class="center">
+                <a class="btn btn--primary" asp-controller="Oferta" asp-action="Kursy">Zobacz kursy</a>
+            </div>
+        }
+        else
+        {
+            <div class="cart">
+                <div class="cart__header">
+                    <div>Kurs</div>
+                    <div>Cena</div>
+                    <div>Ilość</div>
+                    <div>Suma</div>
+                    <div></div>
+                </div>
+                @foreach (var item in Model.Items)
+                {
+                    <div class="cart__row">
+                        <div>
+                            <div class="cart__title">@item.NazwaKursu</div>
+                            <div class="cart__meta">@item.JezykNazwa · @item.RodzajKursuNazwa</div>
+                        </div>
+                        <div>@item.CenaMiesieczna.ToString("0.00") zł</div>
+                        <div>@item.Ilosc</div>
+                        <div>@((item.CenaMiesieczna * item.Ilosc).ToString("0.00")) zł</div>
+                        <div>
+                            <a class="link" asp-action="Usun" asp-route-id="@item.KursId">Usuń</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="cart__summary">
+                <div class="cart__total">
+                    Razem: <strong>@(Model.Razem.ToString("0.00")) zł</strong>
+                </div>
+                <div class="cart__actions">
+                    <a class="btn btn--ghost" asp-action="Wyczysc">Wyczyść koszyk</a>
+                    <form asp-action="Zamow" method="post">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn--primary" type="submit">Zamów</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</section>

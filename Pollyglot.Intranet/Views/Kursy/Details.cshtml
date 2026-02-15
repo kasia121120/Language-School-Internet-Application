@@ -1,0 +1,49 @@
+﻿@model Pollyglot.Data.Data.Organizacja.Kurs
+
+@{
+    ViewData["Title"] = "Szczegóły kursu";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Szczegóły kursu</h1>
+        <p class="page-subtitle">Szczegóły oferty kursu.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model?.KursId">Edytuj</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model?.KursId">Usuń</a>
+        <a class="btn btn-outline" asp-action="Index">Powrót do listy</a>
+    </div>
+</div>
+
+<div class="card table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>język</th>
+                <td>@(Model.Jezyk?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Rodzaj kursu</th>
+                <td>@(Model.RodzajKursu?.Nazwa ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Nazwa kursu</th>
+                <td>@Model.NazwaKursu</td>
+            </tr>
+            <tr>
+                <th>Poziom</th>
+                <td>@Model.Poziom</td>
+            </tr>
+            <tr>
+                <th>Cena miesięczna</th>
+                <td>@(Model.CenaMiesieczna?.ToString("0.00") ?? "-")</td>
+            </tr>
+            <tr>
+                <th>Tryb</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Tryb) ? "-" : Model.Tryb)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
